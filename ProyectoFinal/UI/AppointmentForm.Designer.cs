@@ -6,22 +6,26 @@ partial class AppointmentForm
     private Label lblCliente = null!;
     private Label lblPaciente = null!;
     private Label lblServicio = null!;
+    private Label lblTipoServicio = null!;
+    private Label lblInsumos = null!;
     private Label lblTecnico = null!;
     private Label lblFechaHora = null!;
+    private Label lblDiagnostico = null!;
+    private Label lblResumenCosto = null!;
     private ComboBox cmbCliente = null!;
     private ComboBox cmbPaciente = null!;
     private ComboBox cmbServicio = null!;
+    private ComboBox cmbTipoServicio = null!;
+    private NumericUpDown nudInsumos = null!;
     private ComboBox cmbTecnico = null!;
     private DateTimePicker dtpFechaHora = null!;
+    private TextBox txtDiagnostico = null!;
     private Button btnGuardar = null!;
     private Button btnCancelar = null!;
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing)
-        {
-            components?.Dispose();
-        }
+        if (disposing) components?.Dispose();
         base.Dispose(disposing);
     }
 
@@ -30,108 +34,145 @@ partial class AppointmentForm
         lblCliente = new Label();
         lblPaciente = new Label();
         lblServicio = new Label();
+        lblTipoServicio = new Label();
+        lblInsumos = new Label();
         lblTecnico = new Label();
         lblFechaHora = new Label();
+        lblDiagnostico = new Label();
+        lblResumenCosto = new Label();
         cmbCliente = new ComboBox();
         cmbPaciente = new ComboBox();
         cmbServicio = new ComboBox();
+        cmbTipoServicio = new ComboBox();
+        nudInsumos = new NumericUpDown();
         cmbTecnico = new ComboBox();
         dtpFechaHora = new DateTimePicker();
+        txtDiagnostico = new TextBox();
         btnGuardar = new Button();
         btnCancelar = new Button();
+        ((System.ComponentModel.ISupportInitialize)nudInsumos).BeginInit();
         SuspendLayout();
-        //
-        // Labels and catalog selectors
-        //
+
+        // lblCliente
         lblCliente.AutoSize = true;
         lblCliente.Location = new Point(20, 20);
-        lblCliente.Name = "lblCliente";
-        lblCliente.Size = new Size(44, 15);
-        lblCliente.TabIndex = 0;
-        lblCliente.Text = "Cliente";
+        lblCliente.Text = "Cliente:";
+
+        // cmbCliente
         cmbCliente.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbCliente.Location = new Point(145, 16);
-        cmbCliente.Name = "cmbCliente";
-        cmbCliente.Size = new Size(235, 23);
-        cmbCliente.TabIndex = 1;
+        cmbCliente.Location = new Point(155, 16);
+        cmbCliente.Size = new Size(255, 23);
+
+        // lblPaciente
         lblPaciente.AutoSize = true;
-        lblPaciente.Location = new Point(20, 60);
-        lblPaciente.Name = "lblPaciente";
-        lblPaciente.Size = new Size(52, 15);
-        lblPaciente.TabIndex = 2;
-        lblPaciente.Text = "Paciente";
+        lblPaciente.Location = new Point(20, 56);
+        lblPaciente.Text = "Paciente:";
+
+        // cmbPaciente
         cmbPaciente.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbPaciente.Location = new Point(145, 56);
-        cmbPaciente.Name = "cmbPaciente";
-        cmbPaciente.Size = new Size(235, 23);
-        cmbPaciente.TabIndex = 3;
+        cmbPaciente.Location = new Point(155, 52);
+        cmbPaciente.Size = new Size(255, 23);
+
+        // lblServicio
         lblServicio.AutoSize = true;
-        lblServicio.Location = new Point(20, 100);
-        lblServicio.Name = "lblServicio";
-        lblServicio.Size = new Size(48, 15);
-        lblServicio.TabIndex = 4;
-        lblServicio.Text = "Servicio";
+        lblServicio.Location = new Point(20, 92);
+        lblServicio.Text = "Servicio:";
+
+        // cmbServicio
         cmbServicio.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbServicio.Location = new Point(145, 96);
-        cmbServicio.Name = "cmbServicio";
-        cmbServicio.Size = new Size(235, 23);
-        cmbServicio.TabIndex = 5;
+        cmbServicio.Location = new Point(155, 88);
+        cmbServicio.Size = new Size(255, 23);
+
+        // lblTipoServicio
+        lblTipoServicio.AutoSize = true;
+        lblTipoServicio.Location = new Point(20, 128);
+        lblTipoServicio.Text = "Tipo de Servicio:";
+
+        // cmbTipoServicio
+        cmbTipoServicio.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbTipoServicio.Location = new Point(155, 124);
+        cmbTipoServicio.Size = new Size(255, 23);
+
+        // lblInsumos
+        lblInsumos.AutoSize = true;
+        lblInsumos.Location = new Point(20, 164);
+        lblInsumos.Text = "Insumos:";
+
+        // nudInsumos
+        nudInsumos.Location = new Point(155, 160);
+        nudInsumos.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
+        nudInsumos.Maximum = new decimal(new int[] { 100, 0, 0, 0 });
+        nudInsumos.Value = new decimal(new int[] { 1, 0, 0, 0 });
+        nudInsumos.Size = new Size(255, 23);
+
+        // lblTecnico
         lblTecnico.AutoSize = true;
-        lblTecnico.Location = new Point(20, 140);
-        lblTecnico.Name = "lblTecnico";
-        lblTecnico.Size = new Size(48, 15);
-        lblTecnico.TabIndex = 6;
-        lblTecnico.Text = "Técnico";
+        lblTecnico.Location = new Point(20, 200);
+        lblTecnico.Text = "Técnico:";
+
+        // cmbTecnico
         cmbTecnico.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbTecnico.Location = new Point(145, 136);
-        cmbTecnico.Name = "cmbTecnico";
-        cmbTecnico.Size = new Size(235, 23);
-        cmbTecnico.TabIndex = 7;
+        cmbTecnico.Location = new Point(155, 196);
+        cmbTecnico.Size = new Size(255, 23);
+
+        // lblFechaHora
         lblFechaHora.AutoSize = true;
-        lblFechaHora.Location = new Point(20, 180);
-        lblFechaHora.Name = "lblFechaHora";
-        lblFechaHora.Size = new Size(74, 15);
-        lblFechaHora.TabIndex = 8;
-        lblFechaHora.Text = "Fecha y hora";
-        dtpFechaHora.CustomFormat = "dd/MM/yyyy HH:mm";
+        lblFechaHora.Location = new Point(20, 236);
+        lblFechaHora.Text = "Fecha y Hora:";
+
+        // dtpFechaHora
         dtpFechaHora.Format = DateTimePickerFormat.Custom;
-        dtpFechaHora.Location = new Point(145, 176);
-        dtpFechaHora.Name = "dtpFechaHora";
-        dtpFechaHora.Size = new Size(235, 23);
-        dtpFechaHora.TabIndex = 9;
-        dtpFechaHora.Value = DateTime.Now.AddHours(1);
+        dtpFechaHora.CustomFormat = "dd/MM/yyyy HH:mm";
         dtpFechaHora.ShowUpDown = true;
-        //
-        // Buttons
-        //
-        btnGuardar.Location = new Point(185, 225);
-        btnGuardar.Name = "btnGuardar";
-        btnGuardar.Size = new Size(95, 30);
-        btnGuardar.TabIndex = 10;
+        dtpFechaHora.Location = new Point(155, 232);
+        dtpFechaHora.Size = new Size(255, 23);
+
+        // lblDiagnostico
+        lblDiagnostico.AutoSize = true;
+        lblDiagnostico.Location = new Point(20, 272);
+        lblDiagnostico.Text = "Diagnóstico:";
+
+        // txtDiagnostico
+        txtDiagnostico.Location = new Point(155, 268);
+        txtDiagnostico.Multiline = true;
+        txtDiagnostico.Size = new Size(255, 60);
+
+        // lblResumenCosto
+        lblResumenCosto.AutoSize = true;
+        lblResumenCosto.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
+        lblResumenCosto.Location = new Point(20, 345);
+        lblResumenCosto.Size = new Size(300, 60);
+
+        // btnGuardar
+        btnGuardar.Location = new Point(230, 420);
+        btnGuardar.Size = new Size(85, 30);
         btnGuardar.Text = "Guardar";
         btnGuardar.UseVisualStyleBackColor = true;
         btnGuardar.Click += btnGuardar_Click;
+
+        // btnCancelar
         btnCancelar.DialogResult = DialogResult.Cancel;
-        btnCancelar.Location = new Point(285, 225);
-        btnCancelar.Name = "btnCancelar";
-        btnCancelar.Size = new Size(95, 30);
-        btnCancelar.TabIndex = 11;
+        btnCancelar.Location = new Point(325, 420);
+        btnCancelar.Size = new Size(85, 30);
         btnCancelar.Text = "Cancelar";
         btnCancelar.UseVisualStyleBackColor = true;
-        //
+        btnCancelar.Click += btnCancelar_Click;
+
         // AppointmentForm
-        //
         AcceptButton = btnGuardar;
-        AutoScaleDimensions = new SizeF(7F, 15F);
-        AutoScaleMode = AutoScaleMode.Font;
         CancelButton = btnCancelar;
-        ClientSize = new Size(410, 275);
-        Controls.Add(btnCancelar);
-        Controls.Add(btnGuardar);
+        ClientSize = new Size(434, 470);
+        Controls.Add(lblResumenCosto);
+        Controls.Add(txtDiagnostico);
+        Controls.Add(lblDiagnostico);
         Controls.Add(dtpFechaHora);
         Controls.Add(lblFechaHora);
         Controls.Add(cmbTecnico);
         Controls.Add(lblTecnico);
+        Controls.Add(nudInsumos);
+        Controls.Add(lblInsumos);
+        Controls.Add(cmbTipoServicio);
+        Controls.Add(lblTipoServicio);
         Controls.Add(cmbServicio);
         Controls.Add(lblServicio);
         Controls.Add(cmbPaciente);
@@ -141,9 +182,9 @@ partial class AppointmentForm
         FormBorderStyle = FormBorderStyle.FixedDialog;
         MaximizeBox = false;
         MinimizeBox = false;
-        Name = "AppointmentForm";
         StartPosition = FormStartPosition.CenterParent;
         Text = "Agendar Cita";
+        ((System.ComponentModel.ISupportInitialize)nudInsumos).EndInit();
         ResumeLayout(false);
         PerformLayout();
     }
