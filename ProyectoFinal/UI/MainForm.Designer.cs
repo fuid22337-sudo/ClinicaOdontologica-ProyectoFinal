@@ -1,3 +1,4 @@
+#nullable enable
 namespace ProyectoFinal.UI;
 
 partial class MainForm
@@ -5,9 +6,12 @@ partial class MainForm
     private System.ComponentModel.IContainer? components = null;
     private ComboBox cmbIdioma = null!;
     private Label lblIdioma = null!;
+    private Button btnClientes = null!;
     private Button btnAgendar = null!;
+    private Button btnEditarCita = null!;
     private Button btnImportarCsv = null!;
     private Button btnExportarCorte = null!;
+    private Button btnConfiguracion = null!;
     private DataGridView dgvCitas = null!;
     private Panel pnlDetalle = null!;
     private Label lblDetalleTitulo = null!;
@@ -15,10 +19,7 @@ partial class MainForm
 
     protected override void Dispose(bool disposing)
     {
-        if (disposing)
-        {
-            components?.Dispose();
-        }
+        if (disposing) components?.Dispose();
         base.Dispose(disposing);
     }
 
@@ -26,9 +27,12 @@ partial class MainForm
     {
         cmbIdioma = new ComboBox();
         lblIdioma = new Label();
+        btnClientes = new Button();
         btnAgendar = new Button();
+        btnEditarCita = new Button();
         btnImportarCsv = new Button();
         btnExportarCorte = new Button();
+        btnConfiguracion = new Button();
         dgvCitas = new DataGridView();
         pnlDetalle = new Panel();
         lblDetalleTitulo = new Label();
@@ -36,124 +40,84 @@ partial class MainForm
         ((System.ComponentModel.ISupportInitialize)dgvCitas).BeginInit();
         pnlDetalle.SuspendLayout();
         SuspendLayout();
-        //
-        // cmbIdioma
-        //
-        cmbIdioma.DropDownStyle = ComboBoxStyle.DropDownList;
-        cmbIdioma.FormattingEnabled = true;
-        cmbIdioma.Items.AddRange(["Español", "English"]);
-        cmbIdioma.Location = new Point(84, 16);
-        cmbIdioma.Name = "cmbIdioma";
-        cmbIdioma.Size = new Size(130, 23);
-        cmbIdioma.TabIndex = 0;
-        cmbIdioma.SelectedIndexChanged += cmbIdioma_SelectedIndexChanged;
-        //
-        // lblIdioma
-        //
+
         lblIdioma.AutoSize = true;
         lblIdioma.Location = new Point(18, 19);
-        lblIdioma.Name = "lblIdioma";
-        lblIdioma.Size = new Size(43, 15);
-        lblIdioma.TabIndex = 1;
         lblIdioma.Text = "Idioma:";
-        //
-        // btnAgendar
-        //
-        btnAgendar.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnAgendar.Location = new Point(525, 13);
-        btnAgendar.Name = "btnAgendar";
-        btnAgendar.Size = new Size(155, 30);
+
+        cmbIdioma.DropDownStyle = ComboBoxStyle.DropDownList;
+        cmbIdioma.Items.AddRange(["Español", "English"]);
+        cmbIdioma.Location = new Point(76, 16);
+        cmbIdioma.Size = new Size(105, 23);
+        cmbIdioma.TabIndex = 0;
+        cmbIdioma.SelectedIndexChanged += cmbIdioma_SelectedIndexChanged;
+
+        btnClientes.Location = new Point(195, 13);
+        btnClientes.Size = new Size(145, 30);
+        btnClientes.TabIndex = 1;
+        btnClientes.Click += btnClientes_Click;
+
+        btnAgendar.Location = new Point(348, 13);
+        btnAgendar.Size = new Size(135, 30);
         btnAgendar.TabIndex = 2;
-        btnAgendar.Text = "Agendar Cita";
-        btnAgendar.UseVisualStyleBackColor = true;
         btnAgendar.Click += btnAgendar_Click;
-        //
-        // btnImportarCsv
-        //
-        btnImportarCsv.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnImportarCsv.Location = new Point(690, 13);
-        btnImportarCsv.Name = "btnImportarCsv";
-        btnImportarCsv.Size = new Size(135, 30);
-        btnImportarCsv.TabIndex = 3;
-        btnImportarCsv.Text = "Importar CSV";
-        btnImportarCsv.UseVisualStyleBackColor = true;
+
+        btnEditarCita.Location = new Point(491, 13);
+        btnEditarCita.Size = new Size(130, 30);
+        btnEditarCita.TabIndex = 3;
+        btnEditarCita.Click += btnEditarCita_Click;
+
+        btnImportarCsv.Location = new Point(629, 13);
+        btnImportarCsv.Size = new Size(115, 30);
+        btnImportarCsv.TabIndex = 4;
         btnImportarCsv.Click += btnImportarCsv_Click;
-        //
-        // btnExportarCorte
-        //
-        btnExportarCorte.Anchor = AnchorStyles.Top | AnchorStyles.Right;
-        btnExportarCorte.Location = new Point(835, 13);
-        btnExportarCorte.Name = "btnExportarCorte";
-        btnExportarCorte.Size = new Size(185, 30);
-        btnExportarCorte.TabIndex = 4;
-        btnExportarCorte.Text = "Exportar Corte de Caja";
-        btnExportarCorte.UseVisualStyleBackColor = true;
+
+        btnExportarCorte.Location = new Point(752, 13);
+        btnExportarCorte.Size = new Size(155, 30);
+        btnExportarCorte.TabIndex = 5;
         btnExportarCorte.Click += btnExportarCorte_Click;
-        //
-        // dgvCitas
-        //
+
+        btnConfiguracion.Location = new Point(915, 13);
+        btnConfiguracion.Size = new Size(115, 30);
+        btnConfiguracion.TabIndex = 6;
+        btnConfiguracion.Click += btnConfiguracion_Click;
+
         dgvCitas.AllowUserToAddRows = false;
         dgvCitas.AllowUserToDeleteRows = false;
         dgvCitas.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
         dgvCitas.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
-        dgvCitas.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
         dgvCitas.Location = new Point(18, 60);
         dgvCitas.MultiSelect = false;
-        dgvCitas.Name = "dgvCitas";
         dgvCitas.ReadOnly = true;
         dgvCitas.RowHeadersVisible = false;
         dgvCitas.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
         dgvCitas.Size = new Size(740, 555);
-        dgvCitas.TabIndex = 5;
+        dgvCitas.TabIndex = 7;
         dgvCitas.CellFormatting += dgvCitas_CellFormatting;
         dgvCitas.SelectionChanged += dgvCitas_SelectionChanged;
-        //
-        // pnlDetalle
-        //
+
         pnlDetalle.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Right;
         pnlDetalle.BorderStyle = BorderStyle.FixedSingle;
         pnlDetalle.Controls.Add(lblDetalle);
         pnlDetalle.Controls.Add(lblDetalleTitulo);
         pnlDetalle.Location = new Point(775, 60);
-        pnlDetalle.Name = "pnlDetalle";
-        pnlDetalle.Size = new Size(245, 555);
-        pnlDetalle.TabIndex = 6;
-        //
-        // lblDetalleTitulo
-        //
+        pnlDetalle.Size = new Size(255, 555);
+        pnlDetalle.TabIndex = 8;
+
         lblDetalleTitulo.AutoSize = true;
         lblDetalleTitulo.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
         lblDetalleTitulo.Location = new Point(14, 14);
-        lblDetalleTitulo.Name = "lblDetalleTitulo";
-        lblDetalleTitulo.Size = new Size(121, 20);
-        lblDetalleTitulo.TabIndex = 0;
-        lblDetalleTitulo.Text = "Detalle de la cita";
-        //
-        // lblDetalle
-        //
+
         lblDetalle.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
-        lblDetalle.Location = new Point(14, 52);
-        lblDetalle.Name = "lblDetalle";
-        lblDetalle.Size = new Size(215, 475);
-        lblDetalle.TabIndex = 1;
-        lblDetalle.Text = "Seleccione una cita para ver sus detalles.";
-        //
-        // MainForm
-        //
-        AutoScaleDimensions = new SizeF(7F, 15F);
-        AutoScaleMode = AutoScaleMode.Font;
-        ClientSize = new Size(1040, 635);
-        Controls.Add(pnlDetalle);
-        Controls.Add(dgvCitas);
-        Controls.Add(btnExportarCorte);
-        Controls.Add(btnImportarCsv);
-        Controls.Add(btnAgendar);
-        Controls.Add(lblIdioma);
-        Controls.Add(cmbIdioma);
-        MinimumSize = new Size(900, 500);
+        lblDetalle.Location = new Point(14, 48);
+        lblDetalle.Size = new Size(225, 490);
+
+        ClientSize = new Size(1050, 635);
+        Controls.AddRange([pnlDetalle, dgvCitas, btnConfiguracion, btnExportarCorte, btnImportarCsv,
+            btnEditarCita, btnAgendar, btnClientes, lblIdioma, cmbIdioma]);
+        MinimumSize = new Size(1060, 520);
         Name = "MainForm";
         StartPosition = FormStartPosition.CenterScreen;
-        Text = "Clínica Odontológica";
         ((System.ComponentModel.ISupportInitialize)dgvCitas).EndInit();
         pnlDetalle.ResumeLayout(false);
         pnlDetalle.PerformLayout();
