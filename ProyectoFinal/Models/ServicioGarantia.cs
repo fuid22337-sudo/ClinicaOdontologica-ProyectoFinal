@@ -1,9 +1,13 @@
+using ProyectoFinal.Services;
+
 namespace ProyectoFinal.Models;
 
-public sealed class ServicioGarantia(decimal precioBase, decimal tasaImpuesto)
-    : Servicio(precioBase, tasaImpuesto)
+/// <summary>
+/// Modalidad de seguimiento cubierto por garantía clínica sin costo para el paciente.
+/// </summary>
+public sealed class ServicioGarantia(decimal precioBase, ConfiguracionAplicacion configuracion, int cantidadInsumos = 1, bool esClienteFrecuente = false)
+    : Servicio(precioBase, configuracion, cantidadInsumos, esClienteFrecuente)
 {
-    public override decimal CalcularCosto(bool aplicaGarantia = false) => aplicaGarantia
-        ? 0m
-        : decimal.Round(PrecioBase * (1 + TasaImpuesto), 2, MidpointRounding.AwayFromZero);
+    /// <inheritdoc />
+    public override decimal CalcularSubtotal() => 0m;
 }

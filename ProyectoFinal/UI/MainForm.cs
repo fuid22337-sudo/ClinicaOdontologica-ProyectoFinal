@@ -174,7 +174,7 @@ public partial class MainForm : Form
     {
         try
         {
-            using AppointmentForm formulario = new(_catalogoRepository, _citaRepository, _idioma);
+            using AppointmentForm formulario = new(_catalogoRepository, _citaRepository, _configuracion, _idioma);
             if (formulario.ShowDialog(this) == DialogResult.OK)
             {
                 RecargarCitas();
@@ -217,9 +217,16 @@ public partial class MainForm : Form
 
         try
         {
-            (int insertados, int actualizados) = _servicioRepository.ImportarCsv(dialogo.FileName);
-            MessageBox.Show(string.Format(CultureInfo.CurrentCulture, _idioma.Obtener("CsvImported"), insertados, actualizados, 0),
-                _idioma.Obtener("Confirmed"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+            ResultadoAuditoriaCsv auditoria = CsvService.AuditarCatalogoServicios(dialogo.FileName);
+            using ImportarCsvForm vistaPrevia = new(auditoria, _servicioRepository, _idioma);
+
+            if (vistaPrevia.ShowDialog(this) == DialogResult.OK)
+            {
+                MessageBox.Show(
+                    string.Format(CultureInfo.CurrentCulture, _idioma.Obtener("CsvImported"),
+                        vistaPrevia.Insertados, vistaPrevia.Actualizados, vistaPrevia.ErroresOmitidos),
+                    _idioma.Obtener("Confirmed"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
         catch (Exception ex)
         {
@@ -239,20 +246,12 @@ public partial class MainForm : Form
 
         try
         {
-            List<Cita> finalizadas = _citaRepository.ObtenerTodas()
+            List<Cita> finalizadasHoy = _citaRepository.ObtenerTodas()
                 .Where(c => c.Estatus == "Finalizada" && c.FechaHora.Date == DateTime.Today)
                 .ToList();
-            using StreamWriter writer = new(dialogo.FileName, false, new System.Text.UTF8Encoding(true));
-            writer.WriteLine("Id,Cliente,Paciente,Servicio,FechaHora,Subtotal,Impuesto,Total");
-            foreach (Cita cita in finalizadas)
-            {
-                writer.WriteLine(string.Join(',', cita.Id, Csv(cita.Cliente), Csv(cita.Paciente), Csv(cita.Servicio),
-                    Csv(cita.FechaHora.ToString("s", CultureInfo.InvariantCulture)),
-                    cita.Subtotal.ToString(CultureInfo.InvariantCulture),
-                    cita.Impuesto.ToString(CultureInfo.InvariantCulture),
-                    cita.Total.ToString(CultureInfo.InvariantCulture)));
-            }
-            writer.WriteLine($"Total,,,,,,,{finalizadas.Sum(c => c.Total).ToString(CultureInfo.InvariantCulture)}");
+
+            CsvService.ExportarCorteCaja(dialogo.FileName, finalizadasHoy);
+
             MessageBox.Show(_idioma.Obtener("ExportCompleted"), _idioma.Obtener("Confirmed"),
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -261,8 +260,6 @@ public partial class MainForm : Form
             MostrarError(ex);
         }
     }
-
-    private static string Csv(string valor) => $"\"{valor.Replace("\"", "\"\"", StringComparison.Ordinal)}\"";
 
     private void MostrarError(Exception exception) =>
         MessageBox.Show(exception.Message, _idioma.Obtener("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);
