@@ -147,7 +147,8 @@ public partial class MainForm : Form
     {
         try
         {
-            using AppointmentForm formulario = new(_catalogoRepository, _citaRepository, _idioma);
+            //Se agregó _configuracion al constructor 
+            using AppointmentForm formulario = new(_catalogoRepository, _citaRepository, _configuracion, _idioma);
             if (formulario.ShowDialog(this) == DialogResult.OK)
             {
                 RecargarCitas();
@@ -164,16 +165,21 @@ public partial class MainForm : Form
     private void btnImportarCsv_Click(object? sender, EventArgs e)
     {
         using OpenFileDialog dialogo = new() { Filter = "CSV (*.csv)|*.csv", Title = _idioma.Obtener("ImportCsv") };
-        if (dialogo.ShowDialog(this) != DialogResult.OK)
-        {
-            return;
-        }
+        if (dialogo.ShowDialog(this) != DialogResult.OK) return;
 
         try
         {
-            (int insertados, int actualizados) = _servicioRepository.ImportarCsv(dialogo.FileName);
-            MessageBox.Show(string.Format(CultureInfo.CurrentCulture, _idioma.Obtener("CsvImported"), insertados, actualizados),
-                _idioma.Obtener("Confirmed"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+            //Ahora usa CsvService y la ventana de previsualización ImportarCsvForm
+            ResultadoAuditoriaCsv auditoria = CsvService.AuditarCatalogoServicios(dialogo.FileName);
+            using ImportarCsvForm vistaPrevia = new(auditoria, _servicioRepository, _idioma);
+
+            if (vistaPrevia.ShowDialog(this) == DialogResult.OK)
+            {
+                MessageBox.Show(
+                    string.Format(CultureInfo.CurrentCulture, _idioma.Obtener("CsvImported"),
+                    vistaPrevia.Insertados, vistaPrevia.Actualizados, vistaPrevia.ErroresOmitidos),
+                    _idioma.Obtener("Confirmed"), MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
         }
         catch (Exception ex)
         {
@@ -189,22 +195,17 @@ public partial class MainForm : Form
             FileName = $"corte-caja-{DateTime.Today:yyyyMMdd}.csv",
             Title = _idioma.Obtener("CashCut")
         };
-        if (dialogo.ShowDialog(this) != DialogResult.OK)
-        {
-            return;
-        }
+        if (dialogo.ShowDialog(this) != DialogResult.OK) return;
 
         try
         {
-            List<Cita> finalizadas = _citaRepository.ObtenerTodas().Where(cita => cita.Estatus == "Finalizada").ToList();
-            using StreamWriter writer = new(dialogo.FileName, false, new System.Text.UTF8Encoding(true));
-            writer.WriteLine("Id,Cliente,Paciente,Servicio,FechaHora,Precio");
-            foreach (Cita cita in finalizadas)
-            {
-                writer.WriteLine(string.Join(',', cita.Id, Csv(cita.Cliente), Csv(cita.Paciente), Csv(cita.Servicio),
-                    Csv(cita.FechaHora.ToString("s", CultureInfo.InvariantCulture)), cita.Precio.ToString(CultureInfo.InvariantCulture)));
-            }
-            writer.WriteLine($"Total,,,,,{finalizadas.Sum(cita => cita.Precio).ToString(CultureInfo.InvariantCulture)}");
+            //Ahora usa CsvService.ExportarCorteCaja
+            List<Cita> finalizadasHoy = _citaRepository.ObtenerTodas()
+                .Where(c => c.Estatus == "Finalizada" && c.FechaHora.Date == DateTime.Today)
+                .ToList();
+
+            CsvService.ExportarCorteCaja(dialogo.FileName, finalizadasHoy);
+
             MessageBox.Show(_idioma.Obtener("ExportCompleted"), _idioma.Obtener("Confirmed"),
                 MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
@@ -213,8 +214,6 @@ public partial class MainForm : Form
             MostrarError(ex);
         }
     }
-
-    private static string Csv(string valor) => $"\"{valor.Replace("\"", "\"\"", StringComparison.Ordinal)}\"";
 
     private void MostrarError(Exception exception) =>
         MessageBox.Show(exception.Message, _idioma.Obtener("Error"), MessageBoxButtons.OK, MessageBoxIcon.Error);

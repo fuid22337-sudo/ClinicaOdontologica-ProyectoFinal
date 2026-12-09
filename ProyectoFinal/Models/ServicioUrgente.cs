@@ -1,8 +1,17 @@
+using ProyectoFinal.Services;
+
 namespace ProyectoFinal.Models;
 
-public sealed class ServicioUrgente(decimal precioBase, decimal tasaImpuesto)
-    : Servicio(precioBase, tasaImpuesto)
+/// <summary>
+/// Modalidad de atención urgente con recargo configurado en appsettings.json.
+/// </summary>
+public sealed class ServicioUrgente(decimal precioBase, ConfiguracionAplicacion configuracion, int cantidadInsumos = 1, bool esClienteFrecuente = false)
+    : Servicio(precioBase, configuracion, cantidadInsumos, esClienteFrecuente)
 {
-    public override decimal CalcularCosto(bool aplicaGarantia = false) =>
-        decimal.Round(PrecioBase * 1.20m * (1 + TasaImpuesto), 2, MidpointRounding.AwayFromZero);
+    /// <inheritdoc />
+    public override decimal CalcularSubtotal()
+    {
+        decimal brutoConRecargo = PrecioBase * CantidadInsumos * (1m + Configuracion.RecargoUrgente);
+        return AplicarDescuentosEscalonados(brutoConRecargo);
+    }
 }
