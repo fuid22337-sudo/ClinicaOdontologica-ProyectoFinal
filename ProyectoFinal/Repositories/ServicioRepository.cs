@@ -16,7 +16,7 @@ public sealed class ServicioRepository(SqlConnectionFactory connectionFactory)
         List<ServicioCatalogo> lista = servicios.ToList();
         if (lista.Count == 0) return (0, 0);
 
-        using SqlConnection connection = connectionFactory.Create();
+        using SqlConnection connection = connectionFactory.Crear();
         connection.Open();
         using SqlTransaction transaction = connection.BeginTransaction();
 

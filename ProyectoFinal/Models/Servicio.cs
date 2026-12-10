@@ -46,25 +46,23 @@ public abstract class Servicio
         decimal.Round(CalcularSubtotal() * Configuracion.TasaImpuesto, 2, MidpointRounding.AwayFromZero);
 
     /// <summary>Calcula el importe total final (subtotal + impuestos).</summary>
-    public decimal CalcularCosto(bool aplicaGarantía = false) =>
-        aplicaGarantía ? 0m : CalcularSubtotal() + CalcularImpuesto();
+    public decimal CalcularCosto(bool aplicaGarantia = false) =>
+        aplicaGarantia ? 0m : CalcularSubtotal() + CalcularImpuesto();
 
     /// <summary>Aplica descuentos escalonados por volumen de insumos y membresía frecuente.</summary>
     protected decimal AplicarDescuentosEscalonados(decimal importeBruto)
     {
         decimal factorDescuento = 0m;
-
         if (CantidadInsumos >= Configuracion.UmbralVolumen)
         {
             factorDescuento += Configuracion.DescuentoVolumen;
         }
-
         if (EsClienteFrecuente)
         {
             factorDescuento += Configuracion.DescuentoClienteFrecuente;
         }
 
-        // Se aplica el descuento total al importe bruto
-        return decimal.Round(importeBruto * (1m - factorDescuento), 2, MidpointRounding.AwayFromZero);
+        decimal totalConDescuento = importeBruto * (1m - Math.Min(factorDescuento, 0.50m));
+        return decimal.Round(totalConDescuento, 2, MidpointRounding.AwayFromZero);
     }
 }

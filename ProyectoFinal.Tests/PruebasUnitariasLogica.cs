@@ -83,7 +83,7 @@ public sealed class PruebasUnitariasLogica
 
             ServicioCatalogo registro = resultado.RegistrosValidos[0];
             Assert.AreEqual(10, registro.Id);
-            Assert.AreEqual("Limpieza  Dental Actualizada", registro.Nombre); // Sanitizado y actualizado
+            Assert.AreEqual("Limpieza Dental Actualizada", resultado.RegistrosValidos[0].Nombre); // Sanitizado y actualizado
             Assert.AreEqual(650.00m, registro.PrecioBase);
 
             // 2. Debe haber 1 error registrado (la fila corrupta de 'abc')
