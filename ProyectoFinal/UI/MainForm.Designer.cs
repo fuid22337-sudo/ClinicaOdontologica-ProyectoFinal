@@ -1,4 +1,6 @@
+#pragma warning disable CS1591
 #nullable enable
+
 namespace ProyectoFinal.UI;
 
 partial class MainForm

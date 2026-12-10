@@ -6,10 +6,10 @@ using ProyectoFinal.Models;
 namespace ProyectoFinal.Services;
 
 /// <summary>
-/// Resultado de auditar y sanitizar un archivo CSV de catálogo antes de su persistencia.
+/// Resultado de auditar un archivo CSV antes de sincronizarlo con SQL Server.
 /// </summary>
-/// <param name="registrosValidos">Lista deduplicada de servicios listos para sincronizar.</param>
-/// <param name="bitacoraErrores">Lista de advertencias o filas corruptas detectadas por número de línea.</param>
+/// <param name="RegistrosValidos">Lista de servicios válidos y sanitizados listos para guardar.</param>
+/// <param name="BitacoraErrores">Mensajes de advertencia o filas corruptas omitidas.</param>
 public sealed record ResultadoAuditoriaCsv(
     List<ServicioCatalogo> RegistrosValidos,
     List<string> BitacoraErrores);

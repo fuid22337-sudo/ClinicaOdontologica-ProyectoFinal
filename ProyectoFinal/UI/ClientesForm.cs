@@ -70,12 +70,12 @@ public partial class ClientesForm : Form
     /// <summary>Configura visibilidad y encabezados traducidos de la tabla de clientes.</summary>
     private void ConfigurarColumnasClientes()
     {
-        if (dgvClientes.Columns.Contains("Id")) dgvClientes.Columns["Id"].Visible = false;
-        if (dgvClientes.Columns.Contains("Activo")) dgvClientes.Columns["Activo"].Visible = false;
-        if (dgvClientes.Columns.Contains("Nombre")) dgvClientes.Columns["Nombre"].HeaderText = _idioma.Obtener("Client");
-        if (dgvClientes.Columns.Contains("Telefono")) dgvClientes.Columns["Telefono"].HeaderText = _idioma.Obtener("Phone");
-        if (dgvClientes.Columns.Contains("Correo")) dgvClientes.Columns["Correo"].HeaderText = _idioma.Obtener("Email");
-        if (dgvClientes.Columns.Contains("EsFrecuente")) dgvClientes.Columns["EsFrecuente"].HeaderText = _idioma.Obtener("FrequentClient");
+        if (dgvClientes.Columns.Contains("Id")) dgvClientes.Columns["Id"]!.Visible = false;
+        if (dgvClientes.Columns.Contains("Activo")) dgvClientes.Columns["Activo"]!.Visible = false;
+        if (dgvClientes.Columns.Contains("Nombre")) dgvClientes.Columns["Nombre"]!.HeaderText = _idioma.Obtener("Client");
+        if (dgvClientes.Columns.Contains("Telefono")) dgvClientes.Columns["Telefono"]!.HeaderText = _idioma.Obtener("Phone");
+        if (dgvClientes.Columns.Contains("Correo")) dgvClientes.Columns["Correo"]!.HeaderText = _idioma.Obtener("Email");
+        if (dgvClientes.Columns.Contains("EsFrecuente")) dgvClientes.Columns["EsFrecuente"]!.HeaderText = _idioma.Obtener("FrequentClient");
     }
 
     /// <summary>Filtra y muestra los pacientes vinculados al cliente actualmente seleccionado.</summary>
@@ -91,11 +91,11 @@ public partial class ClientesForm : Form
         dgvPacientes.DataSource = null;
         dgvPacientes.DataSource = asociados;
 
-        if (dgvPacientes.Columns.Contains("Id")) dgvPacientes.Columns["Id"].Visible = false;
-        if (dgvPacientes.Columns.Contains("IdCliente")) dgvPacientes.Columns["IdCliente"].Visible = false;
-        if (dgvPacientes.Columns.Contains("Activo")) dgvPacientes.Columns["Activo"].Visible = false;
-        if (dgvPacientes.Columns.Contains("Nombre")) dgvPacientes.Columns["Nombre"].HeaderText = _idioma.Obtener("Patient");
-        if (dgvPacientes.Columns.Contains("NotasClinicas")) dgvPacientes.Columns["NotasClinicas"].HeaderText = _idioma.Obtener("AllergiesNotes");
+        if (dgvPacientes.Columns.Contains("Id")) dgvPacientes.Columns["Id"]!.Visible = false;
+        if (dgvPacientes.Columns.Contains("IdCliente")) dgvPacientes.Columns["IdCliente"]!.Visible = false;
+        if (dgvPacientes.Columns.Contains("Activo")) dgvPacientes.Columns["Activo"]!.Visible = false;
+        if (dgvPacientes.Columns.Contains("Nombre")) dgvPacientes.Columns["Nombre"]!.HeaderText = _idioma.Obtener("Patient");
+        if (dgvPacientes.Columns.Contains("NotasClinicas")) dgvPacientes.Columns["NotasClinicas"]!.HeaderText = _idioma.Obtener("AllergiesNotes");
     }
 
     private void txtBuscar_TextChanged(object? sender, EventArgs e) => CargarDatos();

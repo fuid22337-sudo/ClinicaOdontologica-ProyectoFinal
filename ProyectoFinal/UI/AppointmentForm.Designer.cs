@@ -1,3 +1,6 @@
+#pragma warning disable CS1591
+#pragma warning disable CS8669
+
 namespace ProyectoFinal.UI;
 
 partial class AppointmentForm
